@@ -1,0 +1,794 @@
+*{
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+body{
+    background-color: #f5f7fb;
+    color: #1b1f23;
+    position: relative;
+}
+/* Prevent accidental horizontal scroll while keeping watermark visible */
+html, body { overflow-x: hidden; }
+
+/* Global page watermark */
+body::before{
+    content: "PROHIREPRO";
+    position: fixed;
+    top: 50%;
+    right: -25%;
+    transform: rotate(90deg);
+    font-weight: 900;
+    letter-spacing: .5rem;
+    white-space: nowrap;
+    font-size: calc(100vh * 0.18);
+    color: #1b1f23;
+    opacity: .04;
+    pointer-events: none;
+    z-index: 0;
+}
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #fff;
+    color: #1b1f23;
+    border-bottom: 1px solid #e2e5ea;
+}
+.menu-toggle{
+    display: none;
+    width: 44px;
+    height: 36px;
+    padding: 6px 8px;
+    border: 1px solid #e2e5ea;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.menu-toggle:focus{ outline: 2px solid #a5b4fc; outline-offset: 2px; }
+.menu-toggle-bar{
+    display: block;
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    height: 2px;
+    background: #1b1f23;
+    border-radius: 2px;
+}
+.menu-toggle-bar:nth-child(1){ top: 9px; }
+.menu-toggle-bar:nth-child(2){ top: 50%; transform: translateY(-50%); }
+.menu-toggle-bar:nth-child(3){ bottom: 9px; }
+.logo{
+    font-size: 1.5rem;
+    font-weight: bold;  
+    text-decoration: none;
+    color: inherit;
+}
+/* WordPress Navigation Menu Styles */
+nav.site-nav {
+    display: flex;
+    gap: 1rem;
+}
+
+nav.site-nav .menu {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav.site-nav .menu li {
+    margin: 0;
+    padding: 0;
+}
+
+nav.site-nav .menu a {
+    text-decoration: none;          
+    color: #1b1f23;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+}
+
+nav.site-nav .menu a:hover {
+    text-decoration: underline;
+    background-color: #f5f7fb;
+}
+
+/* Fallback for when menu is not set up */
+nav.site-nav a {
+    text-decoration: none;          
+    color: #1b1f23;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+nav.site-nav a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile/Tablet navigation behavior */
+@media (max-width: 1024px) {
+    .menu-toggle{ display: inline-flex; }
+    nav.site-nav { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid #e2e5ea; }
+    nav.site-nav .menu {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0.75rem;
+    }
+    nav.site-nav .menu li { border-top: 1px solid #f0f2f6; }
+    nav.site-nav .menu li:first-child { border-top: 0; }
+    nav.site-nav .menu a { padding: 0.9rem 0.75rem; border-radius: 6px; }
+    nav.site-nav.is-open .menu { display: flex; }
+
+    /* Animate hamburger to X */
+    .menu-toggle .menu-toggle-bar{ transition: transform .2s ease, opacity .2s ease, top .2s ease, bottom .2s ease; transform-origin: center; }
+    .menu-toggle.is-active .menu-toggle-bar:nth-child(1){ top: 50%; transform: translateY(-50%) rotate(45deg); }
+    .menu-toggle.is-active .menu-toggle-bar:nth-child(2){ opacity: 0; }
+    .menu-toggle.is-active .menu-toggle-bar:nth-child(3){ bottom: auto; top: 50%; transform: translateY(-50%) rotate(-45deg); }
+}
+
+.hero{
+    height: 100vh;
+    position: relative;
+}
+.hero-content{
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translate(-120px, -50%);
+    opacity: 0;
+    transition: transform 0.9s cubic-bezier(.22,.61,.36,1), opacity 0.9s cubic-bezier(.22,.61,.36,1);
+    will-change: transform, opacity;
+    text-align: left;
+}
+.hero-content.is-visible{
+    transform: translate(0, -50%);
+    opacity: 1;
+}
+.hero-content h1{
+    color: #fff;
+    font-size: 4rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.hero-content p{
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+.hero::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    opacity: .5;
+}
+.hero img{
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+section{
+    margin-bottom: 2rem;
+}
+.container{
+    max-width: 1440px;
+    width: 100%;
+    padding: 0;
+    height: 100%;
+    position: relative;
+}
+.about-us .container{
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+}
+.about-content{
+    width: 50%;
+    padding: 2rem;
+    margin-right: 2rem;
+    height: auto;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.about-us img{
+    width: 50%;
+    border-radius: 15px;
+    max-height: 480px;
+    height: auto;
+}
+.about-content h2{
+    width: 100%;
+    max-width: 400px;
+    margin: 0;
+    margin-bottom: 20px;
+}
+.about-content p{
+    width: 100%;
+    max-width: 400px;
+    margin: 0;
+}
+h2{
+    color: #1b1f23;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;            
+}
+p{
+    color: #2a2f36;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+/* Jobs Section Styles */
+.jobs .container {
+    padding: 0 2rem;
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.job-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 300px;
+    max-height: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.job-image {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.job-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.job-content {
+    padding: 1.5rem;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.job-content h3 {
+    color: #1b1f23;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 1024px) {
+    .jobs-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+footer{
+    border-top: 1px solid #e2e5ea;
+    padding: 1.25rem 0;
+    background-color: #fff;
+}
+
+.footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #1b1f23;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-nav a,
+.footer-socials a {
+    color: #1b1f23;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-nav a:hover,
+.footer-socials a:hover {
+    text-decoration: underline;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    /* Mobile navigation styles */
+    header {
+        padding: 0.75rem;
+    }
+    
+    nav.site-nav .menu {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    nav.site-nav .menu a {
+        padding: 0.75rem 1rem;
+        display: block;
+        text-align: center;
+    }
+}
+
+/* Reviews Slider */
+.reviews-swiper {
+    width: 100%;
+    padding: 2rem 0;
+}
+
+.reviews-carousel {
+    position: relative;
+}
+
+.review-slide {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    color: #1b1f23;
+    position: relative;
+    overflow: hidden;
+}
+
+.review-text {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.review-author {
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.review-signature {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    font-size: 2.75rem;
+    letter-spacing: 4px;
+    font-weight: 900;
+    color: #1b1f23;
+    opacity: 0.08;
+    user-select: none;
+    pointer-events: none;
+}
+
+.swiper-button-prev, .swiper-button-next {
+    color: #222 !important;
+    position: static;
+}
+
+.reviews-carousel .swiper-button-prev,
+.reviews-carousel .swiper-button-next {
+    position: absolute;
+    top: 50%;
+}
+
+.reviews-carousel .swiper-button-prev { left: -40px; }
+.reviews-carousel .swiper-button-next { right: -40px; }
+
+/* Apply Section */
+#apply .container {
+    padding: 0 20px;
+}
+
+.apply-grid {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.apply-form {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    flex: 0 0 70%;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 1rem;
+}
+
+.form-field { flex: 1; margin: 0;}
+
+.form-field label {
+    display: block;
+    color: #1b1f23;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #d1d7e0;
+    background: #f5f7fb;
+    color: #1b1f23;
+}
+
+.form-field.full { flex: 0 0 100%; }
+
+.btn-apply {
+    margin-top: 0.5rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: 10px;
+    border: none;
+    background: #1b1f23;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-apply:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Find a job button styling */
+.btn-find-job {
+    display: inline-block;
+    margin: 0;
+    margin-top: 1.5rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: 10px;
+    border: none;
+    background: #1b1f23;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+    font-size: 1rem;
+    width: fit-content;
+}
+
+.btn-find-job:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.apply-aside {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: #1b1f23;
+    flex: 0 0 30%;
+    position: relative;
+    overflow: hidden;
+}
+
+.apply-aside p { position: relative; z-index: 1; }
+
+.apply-signature {
+    position: absolute;
+    right: -10px;
+    bottom: -6px;
+    font-size: 3.5rem;
+    letter-spacing: 4px;
+    font-weight: 900;
+    color: #1b1f23;
+    opacity: 0.08;
+    transform: rotate(0deg);
+    user-select: none;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@media (max-width: 1024px) {
+    .apply-grid { flex-direction: column; }
+    .apply-form, .apply-aside { flex: 1 1 100%; width: 100%; }
+}
+
+.swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.4;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: 1;
+}
+
+/* =============================
+   Responsive enhancements
+   ============================= */
+@media (max-width: 1200px) {
+    .container { padding: 0 1.25rem; }
+    .about-us .container { flex-direction: column; }
+    .about-content, .about-us img { width: 100%; }
+    .about-content { margin-right: 0; margin-bottom: 1rem; }
+}
+
+@media (max-width: 992px) {
+    h2 { font-size: 1.75rem; }
+    .hero-content h1 { font-size: 3rem; }
+    .hero-content p { font-size: 1.25rem; }
+}
+
+@media (max-width: 768px) {
+    .container { padding: 0 1rem; }
+    header { padding: 0.5rem 0.75rem; }
+    nav.site-nav .menu a { font-size: 0.95rem; }
+    .hero-content { left: 50%; text-align: center; }
+    .hero-content.is-visible { transform: translate(-50%, -50%); }
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content p { font-size: 1.125rem; }
+    .reviews-carousel .swiper-button-prev { left: 8px; }
+    .reviews-carousel .swiper-button-next { right: 8px; }
+    .reviews-swiper { padding: 1.25rem 0; }
+    .review-text { font-size: 1rem; }
+    .apply-grid { gap: 0.75rem; }
+    .form-row { flex-direction: column; gap: 10px; }
+    .btn-apply, .btn-find-job { width: 100%; }
+}
+
+@media (max-width: 480px) {
+    body::before { opacity: 0.03; font-size: calc(100vh * 0.14); right: -35%; }
+    .container { padding: 0 0.75rem; }
+    .logo { font-size: 1.25rem; }
+    nav.site-nav .menu a { padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+    .hero-content h1 { font-size: 2rem; }
+    .hero-content p { font-size: 1rem; }
+    .about-content { padding: 1rem; }
+    .job-card { height: 280px; }
+    .job-image { height: 170px; }
+    .job-content { padding: 1rem; height: auto; }
+    .reviews-carousel .swiper-button-prev,
+    .reviews-carousel .swiper-button-next { display: none; }
+    .review-signature { font-size: 2.25rem; }
+    .apply-form, .apply-aside { padding: 1rem; }
+}
+
+/* ======================================
+   Contact Form 7 (CF7) – Theme Styling
+   (scoped to .apply-form only)
+   ====================================== */
+.apply-form .wpcf7 {
+    width: 100%;
+}
+
+.apply-form .wpcf7 form {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.apply-form .wpcf7 form p {
+    margin: 0;
+    flex: 1 1 calc(50% - 7.5px);
+}
+
+.apply-form .wpcf7 label {
+    display: block;
+    color: #1b1f23;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Inputs, selects, textareas */
+.apply-form .wpcf7 .wpcf7-form-control:not(.wpcf7-submit):not([type="checkbox"]):not([type="radio"]) {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #d1d7e0;
+    background: #f5f7fb;
+    color: #1b1f23;
+    margin-top: 0.35rem;
+}
+
+.apply-form .wpcf7 textarea.wpcf7-form-control {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* Make textarea and response rows full width */
+.apply-form .wpcf7 textarea.wpcf7-form-control,
+.apply-form .wpcf7 form p:has(textarea),
+.apply-form .wpcf7 form p:has(.wpcf7-submit),
+.apply-form .wpcf7 form p:has(.wpcf7-file),
+.apply-form .wpcf7 form .wpcf7-response-output {
+    flex: 1 1 100%;
+}
+
+.apply-form .wpcf7 select.wpcf7-form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #8a93a3 50%),
+                      linear-gradient(135deg, #8a93a3 50%, transparent 50%);
+    background-position: calc(100% - 18px) calc(50% - 3px), calc(100% - 13px) calc(50% + 3px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+}
+
+/* Checkboxes and radios */
+.apply-form .wpcf7 input[type="checkbox"].wpcf7-form-control,
+.apply-form .wpcf7 input[type="radio"].wpcf7-form-control {
+    margin-right: 8px;
+}
+
+.apply-form .wpcf7 .wpcf7-list-item {
+    margin: 0 1rem 0 0;
+}
+
+/* Submit button aligned with theme buttons */
+.apply-form .wpcf7 input[type="submit"],
+.apply-form .wpcf7 .wpcf7-submit {
+    margin-top: 0.5rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: 10px;
+    border: none;
+    background: #1b1f23;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.apply-form .wpcf7 input[type="submit"]:hover,
+.apply-form .wpcf7 .wpcf7-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Focus states */
+.apply-form .wpcf7 .wpcf7-form-control:focus {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+/* Validation */
+.apply-form .wpcf7 .wpcf7-not-valid {
+    border-color: #ef4444;
+    background: #fff5f5;
+}
+
+.apply-form .wpcf7 .wpcf7-not-valid-tip {
+    color: #b91c1c;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Response output */
+.apply-form .wpcf7 form .wpcf7-response-output {
+    margin: 1rem 0 0 0;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #d1d7e0;
+    background: #f5f7fb;
+    color: #1b1f23;
+}
+
+/* Status colors (new CF7 versions use data-status) */
+.apply-form .wpcf7 form.init .wpcf7-response-output,
+.apply-form .wpcf7 form.submitting .wpcf7-response-output { display: none; }
+
+.apply-form .wpcf7 form.sent .wpcf7-response-output {
+    border-color: #16a34a;
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.apply-form .wpcf7 form.failed .wpcf7-response-output,
+.apply-form .wpcf7 form.aborted .wpcf7-response-output {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.apply-form .wpcf7 form.spam .wpcf7-response-output {
+    border-color: #f59e0b;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+/* Spinner */
+.apply-form .wpcf7 .wpcf7-spinner {
+    display: inline-block;
+    margin-left: 10px;
+}
+
+/* CF7 inside themed form container */
+.apply-form .wpcf7 form p { margin-bottom: 1rem; }
+.apply-form .wpcf7 input[type="submit"],
+.apply-form .wpcf7 .wpcf7-submit { width: fit-content; }
+
+@media (max-width: 768px) {
+    .apply-form .wpcf7 input[type="submit"],
+    .apply-form .wpcf7 .wpcf7-submit { width: 100%; }
+    .apply-form .wpcf7 form { gap: 10px; }
+    .apply-form .wpcf7 form p { flex: 1 1 100%; }
+}
+
+@media (max-width: 360px) {
+    body::before { display: none; }
+    .hero-content h1 { font-size: 1.75rem; }
+    .hero-content p { font-size: 0.95rem; }
+    h2 { font-size: 1.5rem; }
+}
